@@ -377,21 +377,39 @@ header {
       </div>
     </section>
 
-    <section class="composer-area">
-      <div class="composer">
-        <textarea
-          id="prompt"
-          rows="1"
-          placeholder="Message CHATGPT 2.O..."
-          onkeydown="handleKey(event)"
-        ></textarea>
+    
+<section class="composer-area">
+  <div id="attachments" style="display:none;max-width:750px;margin:0 auto 10px;color:white;background:#30233e;padding:12px;border-radius:12px;">
+  </div>
 
-        <button class="send" onclick="sendMessage()">↑</button>
-      </div>
-      <div class="footer-note">
-        CHATGPT 2.O · Independent AI project
-      </div>
-    </section>
+  <div class="composer">
+
+    <button class="icon-btn" onclick="document.getElementById('fileInput').click()" title="Attach files">＋</button>
+
+    <input
+      type="file"
+      id="fileInput"
+      accept="image/*,video/*,.pdf,.txt,.doc,.docx"
+      multiple
+      hidden
+      onchange="handleFiles(event)"
+    >
+
+    <textarea
+      id="prompt"
+      rows="1"
+      placeholder="Message CHATGPT 2.O..."
+      onkeydown="handleKey(event)"
+    ></textarea>
+
+    <button class="send" onclick="sendMessage()">↑</button>
+  </div>
+
+  <div class="footer-note">
+    CHATGPT 2.O · Independent AI project
+  </div>
+</section>
+    
 
   </main>
 </div>
