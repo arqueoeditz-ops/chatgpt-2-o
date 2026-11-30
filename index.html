@@ -441,18 +441,32 @@ function addMessage(text, type) {
 
 function sendMessage() {
   const text = promptBox.value.trim();
-  if (!text) return;
+
+  if (!text && selectedFiles.length === 0) return;
 
   welcome.style.display = "none";
 
-  addMessage(text, "user");
+  let message = text;
+
+  if (selectedFiles.length > 0) {
+    const fileNames = selectedFiles
+      .map(file => "📎 " + file.name)
+      .join("\n");
+
+    message += (message ? "\n\n" : "") + fileNames;
+  }
+
+  addMessage(message, "user");
 
   promptBox.value = "";
+  selectedFiles = [];
+  renderAttachments();
 
   addMessage(
-    "CHATGPT 2.O is being built! The real AI connection is not installed yet. This is currently the interface preview.",
+    "Your message and attachment details are in the chat. AI file processing is not connected yet.",
     "assistant"
   );
+} 
 
   if (history.innerText.includes("No conversations yet")) {
     history.innerHTML = "";
