@@ -496,6 +496,7 @@ let selectedFiles = [];
 function handleFiles(event) {
   alert("File picker detected!");
   const files = Array.from(event.target.files);
+alert("Files selected: " + files.length);
   selectedFiles = [...selectedFiles, ...files];
 
   const box = document.getElementById("attachments");
