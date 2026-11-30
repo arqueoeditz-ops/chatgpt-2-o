@@ -494,6 +494,7 @@ function showSettings() {
 let selectedFiles = [];
 
 function handleFiles(event) {
+  alert("File picker detected!");
   const files = Array.from(event.target.files);
   selectedFiles = [...selectedFiles, ...files];
 
